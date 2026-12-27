@@ -6,10 +6,20 @@ import pandas as pd
 import scipy.constants as scc
 
 from pandas.io.formats.format import math
+import argparse
 
-seconds_per_frame = 1/120
-car_mass = 13
-def kinetic_energy (file: str, mass: float) -> float:
+from pathlib import PosixPath as path
+
+parser = argparse.ArgumentParser()
+
+parser.add_argument('color',help='color of car')
+parser.add_argument('mass',help='mass of car IN GRAMS(g)', type=float)
+
+args=parser.parse_args()
+
+seconds_per_frame = 1/120.2
+car_mass = args.mass
+def kinetic_energy (file: path, mass: float) -> float:
 
     try:
         initial_positions = pd.read_csv(file)
@@ -43,13 +53,11 @@ def kinetic_energy (file: str, mass: float) -> float:
         # print(velocities)
 
 
-
-
     except FileNotFoundError:
         print("File could not be accessed")
         return 0
 
-def gpe (file: str, mass: float) ->float:
+def gpe (file: path, mass: float) ->float:
     try:
         max_height  = pd.read_csv(file)
         height = (max_height['Length']/100)[0]
@@ -60,12 +68,35 @@ def gpe (file: str, mass: float) ->float:
         print("file can't be accessed")
         return 0.0;
 
-initial = kinetic_energy("../green/trial1/initial_velocity.csv",car_mass)
-print(f"Initial kinetic energy is {initial} J")
 
-gravity = gpe("../green/trial1/max_height.csv",car_mass)
-print(f"{gravity} Joules")
 
-max_height_ke = kinetic_energy("../green/trial1/max_height_velocity.csv",car_mass)
-print(f"KE at max height: {max_height_ke} J")
-print(math.sqrt(max_height_ke*2 / (car_mass/1000)))
+car_dir = path(f"../{args.color}/")
+
+
+for trial in sorted(car_dir.iterdir()):
+    initial = kinetic_energy(path(f"{trial}/initial_velocity.csv"),car_mass)
+    print(f"Initial kinetic energy: {initial} J")
+
+    gravity = gpe(path(f"{trial}/max_height.csv"),car_mass)
+    print(f"GPE: {gravity}")
+
+    max_height_ke = kinetic_energy(path(f"{trial}/max_height_velocity.csv"),car_mass)
+    print(f"KE at max height: {max_height_ke}")
+
+    retained = gravity + max_height_ke
+    print(f"{(retained/initial)*100}% energy retained")
+
+
+# initial = kinetic_energy("../green/trial5/initial_velocity.csv",car_mass)
+# print(f"Initial kinetic energy is {initial} J")
+
+# gravity = gpe("../green/trial5/max_height.csv",car_mass)
+# print(f"GPE: {gravity} Joules")
+
+# max_height_ke = kinetic_energy("../green/trial5/max_height_velocity.csv",car_mass)
+# print(f"KE at max height: {max_height_ke} J")
+# print(math.sqrt(max_height_ke*2 / (car_mass/1000)))
+
+# retained = gravity + max_height_ke
+
+# print(f"{(retained/initial)*100}% of energy retained")
