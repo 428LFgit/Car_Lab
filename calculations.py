@@ -47,13 +47,6 @@ def kinetic_energy (file: path, mass: float) -> float:
         # Initial velocities are approximated by a linear regression: x(t) = x_0 + v_x *t, where the velocity is the slope of the regression
 
 
-        # v_x = x.diff().dropna()/seconds_per_frame
-        # v_y = y.diff().dropna()/seconds_per_frame
-
-        # velocities = np.sqrt(v_x**2+v_y**2)
-
-        # print(velocities)
-
 
     except FileNotFoundError:
         print("File could not be accessed")
@@ -84,16 +77,12 @@ if args.file is not None:
 i=1
 for trial in sorted(car_dir.iterdir()):
     initial = kinetic_energy(path(f"{trial}/initial_velocity.csv"),car_mass)
-    # print(f"Initial kinetic energy: {initial} J")
 
     gravity = gpe(path(f"{trial}/max_height.csv"),car_mass)
-    # print(f"GPE: {gravity}")
 
     max_height_ke = kinetic_energy(path(f"{trial}/max_height_velocity.csv"),car_mass)
-    # print(f"KE at max height: {max_height_ke}")
 
     retained = (gravity + max_height_ke)/initial * 100
-    # print(f"{(retained/initial)*100}% energy retained")
 
     if args.file is not None:
         with results.open('a',newline='') as f:
@@ -101,9 +90,8 @@ for trial in sorted(car_dir.iterdir()):
             writer.writerow([f"Trial {i}",initial,gravity,max_height_ke,retained])
             i+=1
     else:
-        print(f"Resuls for trial {i}")
+        print(f"Results for trial {i}")
         print("Initial KE | GPE | KE-max | %retained")
         print(f"{initial} | {gravity} | {max_height_ke} | {retained}")
         i+=1
-
 
