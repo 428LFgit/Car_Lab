@@ -1,0 +1,14 @@
+\begin {figure}
+\begin {center}
+\includegraphics [width=1\textwidth ]{figures/system.png}
+\end {center}
+\caption {Hypothetical system of a ball on an inclined plane}
+\label {fig:system}
+\end {figure}
+\begin {figure}
+\begin {center}
+\includegraphics [width=1\textwidth ]{figures/setup.png}
+\end {center}
+\caption {Experimental Setup}
+\label {fig:setup}
+\end {figure}

@@ -30,8 +30,8 @@
 % set PDF metadata
 % AUTHORS EDIT THIS PART
 \hypersetup{%
-pdftitle={She loves you, yeah, yeah, yeah}, % full title here
-pdfauthor={John Lennon, Paul McCartney, George Harrison, and Ringo Starr}, % full author list here
+pdftitle={Testing Energy Conservation with Blue Lamborghinis}, % full title here
+pdfauthor={Pranav Arunkumar, Lukas Fendrick, Sophia Maselli, Dylan Arello, Carter Kraweic}, % full author list here
 }
 
 
@@ -39,9 +39,9 @@ pdfauthor={John Lennon, Paul McCartney, George Harrison, and Ringo Starr}, % ful
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[RE,RO]{J S\&E \textbf{2}, xx--xx (2026)} % FOR EDITOR ONLY
-\fancyhead[LO]{Lennon \emph{et al}} % if many authors
+\fancyhead[LO]{Arunkumar \emph{et al}} % if many authors
 %\fancyhead[LO]{John and Dee} % if short enough to list all authors
-\fancyhead[LE]{She loves you, yeah, yeah, yeah} % full or short title depending on what fits
+\fancyhead[LE]{Testing Energy Conservation with Blue Lamborghinis} % full or short title depending on what fits
 %\fancyhead[LE}{Several species of small furry animals gathered together in a cave and grooving with a pict} % might be too long
 %\fancyhead[LE]{Several species grooving} % might be a short version of the title that fits
 \fancyfoot[C]{\thepage}
@@ -58,13 +58,14 @@ pdfauthor={John Lennon, Paul McCartney, George Harrison, and Ringo Starr}, % ful
 %\linenumbers % FOR EDITOR USE ONLY
 
 % AUTHORS EDIT THIS PART
-\title{She loves you, yeah, yeah, yeah}
-\author{John Lennon}
+\title{Testing Energy Conservation with Blue Lamborghinis}
+\author{Pranav Arunkumar}
 \altaffiliation{Manalapan High School} % use for non S&E authors
-\author{Paul McCartney}
-\author{George Harrison}
-\author{Ringo Starr}
-\email[Contact author: ]{420rstarr@frhsd.com} % use FRHSD address
+\author{Lukas Fendrick}
+\author{Sophia Maselli}
+\author{Dylan Arello}
+\author{Carter Kraweic}
+\email[Contact author: ]{428parunkumar@frhsd.com} % use FRHSD address
 % For S&E authors
 \affiliation{Science \& Engineering Magnet Program, \href{https://manalapan.frhsd.com/}{Manalapan High School}, Englishtown, NJ 07726 USA}
 %\date{\today}
@@ -94,20 +95,35 @@ The abstract should be one paragraph only and normally has no references. It is 
 %The current column width is \the\columnwidth
 
 \section{Introduction}
-The introduction should work from broad to specific. Give major important background information or set up the major concepts to be used or tested. Set up the key research questions or hypotheses to tested. Optionally, give top level overview of method to be used. 
+Almost everyone has heard that “energy cannot be created or destroyed,” but what does that really mean? According to the law of conservation of energy—which is where this quote comes from—energy is neither created nor destroyed: it only changes forms \cite{openstax}. Using hot wheels cars and blue Lamborghinis, we’ve investigated this law and the relationship between kinetic energy and gravitational potential energy.
 
-This section also acts as a literature review of other important work in the field and relevant to the questions at hand. An example of how to cite something is here \cite{tipler}. Here is another example \cite{openstax}. The actual citation data is provided in the file \texttt{example.bib} which you should also look at. Two more examples are \cite{rombauer:1931:joy, binzel:1988:hemispherical}. Please do not type in your references to try to force them to be MLA or whatever format as these are not the right formats for a physics paper; \LaTeX\ and \texttt{bibtex} know how to do the necesary formatting. Typing in your references in some other format will make more work for the editors and they will be grumpy. If you absolutely cannot figure out how to do references, pick a consistent label name for each reference to use, and the editor may help you out. 
-
-Equations are appropriate here if needed; symbols should be consistent throughout the paper. An example equation is:
+Gravitational potential energy (abbreviated GPE) refers to the energy an object has due to some gravitational field, more specifically when said object is not on the ground (at such a point, GPE would equal 0). At any given point, the gravitational potential energy of an object can be calculated using the equation:
 \begin{equation}
-\sum \vec{F} = m \vec{a}.
-\label{eq:fma} % example label for use with cleveref
+  GPE = mgh
+\label{eq:gpe} % example label for use with cleveref
 \end{equation}
-Equations receive punctuation; a period at the end is appropriate if it is the end of a sentence, or a comma if there is more to follow such as explanation of the symbols. Two ways to explain the symbols used are a list of symbols, or to explain them in the text. For the preceeding example in \cref{eq:fma}, $m$ is the mass in \unit{\kilo\gram}, while $\vec{a}$ is the acceleration in \unit{\meter\per\second}. J S\&E uses the \LaTeX\ \texttt{siunitx} package to format units consistently. Please do not type in your units manually, use the macros. Typing in your units manually will make more work for the editors and they will be grumpy. If you absolutely cannot figure out units or equations, write something simple with no formatting (F=ma here) and the editor may help you out. 
+\cite{tipler}
+where $GPE$ is the gravitational potential energy measured in \unit{\joule}, $m$ is the mass of the object in \unit{\kilo\gram}, $g$ is the gravitational constant on Earth(about 9.81 m/s), and $h$ is the height of the object above the ground.
 
-Remember in science we do not ``prove'' hypotheses, we can disprove alternatives by falsifying them, and that any hypotheses we propose must be testable (as in there must be a way to show it was wrong). At the end of the introduction you normally introduce the research question your are out to answer and set up the testable hypotheses you will test in this article. 
+Kinetic energy refers to the energy an object has due to its motion. Similarly to how an object’s GPE can be calculated at a given time, the kinetic energy of an object can also be calculated, using the equation:
+\begin{equation}
+  KE=\frac{1}{2}mv^2
+  \label{eq:ke}
+  \end{equation}
+  \cite{tipler}
+  where $KE$ is the kinetic energy measured in \unit{\joule}, $m$ is the mass of the object in \unit{\kilo\gram}, $v$ is the velocity of the object (m/s). Notice that a stationary object would have 0 kinetic energy
 
-For initial submission it is common to set the paper to print doublespaced and with line numbers. Do not remove these it makes it easier for reviewers to comment. After initial review, the editor may switch it over to look like a preprint to aid in final formatting. Do not do this yourself! 
+  \begin{figure}
+    \begin{center}
+  \includegraphics[width=1\textwidth]{figures/system.png}
+    \end{center}
+    \caption{Hypothetical system of a ball on an inclined plane}
+    \label{fig:system}
+  \end{figure}
+
+  Consider the system shown in \cref{fig:system}. When the object is elevated to a height $h$ and is unmoving, it has an initial kinetic energy of 0, since it has a velocity of 0. However, it has gravitational potential energy $mgh$. As the object moves down the ramp, it does not lose the potential energy. It is instead converted into kinetic energy as it moves down the ramp.
+
+  In the case of our experiment, we are comparing the initial kinetic energy of a HotWheels car to its GPE and kinetic energy in midair. The GPE and kinetic energy of the car midair should add up to its initial kinetic energy.
 
 
 
@@ -115,11 +131,28 @@ For initial submission it is common to set the paper to print doublespaced and w
 
 
 \section{Methods and materials}
-Provide all methods and materials in a form that is replicable by a competent scientist or engineer. This section is normally written in past tense, e.g. ``We used an Easy Bake Oven (Hasbro; Pawtucket, RI) to evaporate plutonium samples to complete dryness...'' Key pieces of equipment or key reagents and materials should be listed with a source where they were obtained from. 
+For the purposes of this experiment, we used three different HotWheels cars of varying colors and masses (blue: 33\unit{\gram}, white: 32\unit{\gram}, green: 13\unit{\gram}) and setup a track according to \cref{fig:setup}.
 
-\textbf{Do not include results in your methods.} The methods tell other scientists how to replicate what you did. \textbf{Do not provide a laundry list or recipe of steps like you copied from a lab handout or an AI; these will be rejected.} 
+\begin{figure}
+  \begin{center}
+    \includegraphics[width=1\textwidth]{figures/setup.png}
+  \end{center}
+  \caption{Experimental Setup}
+  \label{fig:setup}
+\end{figure}
 
-It is appropriate to put links to code or datasets; put long items in an appendix or provide online.  For example, all code used to generate this example is provided at \url{https://github.com/devangel77b/jse-mechanics-template/}. 
+
+To ensure the track didn't move over the course of the experiment, we taped it to the table. Additionally, we had one person hold a meterstick against a black board to provide a scale reference and a clean background for image analysis.
+
+We made use of a camera set to record at 120fps and recorded 5 launches of each car. Afterward, we extracted the frames from each of these videos via the following ffmpeg command: \verb|ffmpeg -i [video path].mp4 -r 120 frame%d.png|.
+
+We then loaded these frames into Fiji\cite{fiji} and measured the car's movement in the first 7 frames to determine the initial velocity of the car;
+This was used to calculate the initial kinetic energy. Afterward, we measured the height of the car when it was at its highest point in the air, allowing us to compute gravitational potential energy. We then used this frame along with one frame before and after to determine the car's velocity at its highest point. This was needed to calculate the kinetic energy of the car at its maximum height.
+
+All calculations were performed by a python script using NumPy\cite{numpy} and SciPy\cite{scipy} that is available, along with the raw CSV files at \url{https://github.com/428LFgit/Car_Lab}.
+
+All 15 videos analyzed are available at \url{https://drive.google.com/drive/folders/1EvMpDgv2qGOtX_KFg5jLu8mE4vm6uQGu}.
+
 
 
 \subsection{Use of subsections}
@@ -133,41 +166,40 @@ Consider breaking the methods into subsections, either for different major metho
 \section{Results}
 The results should deal with ``just the facts'' exactly what you saw or measured, without interpretation. You should include graphs, tables, summary statistics, and results of statistical tests here. The key thing here is that you are reporting truthfully what you saw as just the facts; people may differ on the interpretations but results ought to be taken at face value unless your methods are flawed. Figures and tables must be numbered and must be referred to in the text. 
 
-An example of a figure is \cref{fig:foo}. Note that the figure reference name must begin with \texttt{fig:} in order for the \LaTeX cleveref macros to properly parse it. 
-\begin{figure}
-\begin{center}
-%Image file would go here 
-% \includegraphics{figures/fig1.png}
-\includegraphics{figures/newfig1.pdf}
-% \includesvg{figures/fig2.svg}
-\end{center}
-\caption{This is a caption. Captions for figures go below the figure.}
-\label{fig:foo}
-\end{figure}
-    
-An example of a table is \cref{tab:bar}. 
-\begin{table}
-\begin{center}
-\begin{ruledtabular}
-\begin{tabular}{cc}
-$x$ & $\bar{x}$ \\
-\colrule
-0 & 1 \\ 
-1 & 0 \\
-\end{tabular}
-\end{ruledtabular}
-\end{center}
-\caption{This is a table. Captions for tables go above the table.}
-\label{tab:bar}
-\end{table}
-    
-    
+% An example of a figure is \cref{fig:foo}. Note that the figure reference name must begin with \texttt{fig:} in order for the \LaTeX cleveref macros to properly parse it.
+% \begin{figure}
+% \begin{center}
+% %Image file would go here
+% % \includegraphics{figures/fig1.png}
+% \includegraphics{figures/newfig1.pdf}
+% % \includesvg{figures/fig2.svg}
+% \end{center}
+% \caption{This is a caption. Captions for figures go below the figure.}
+% \label{fig:foo}
+% \end{figure}
+
+% An example of a table is \cref{tab:bar}.
+% \begin{table}
+% \begin{center}
+% \begin{ruledtabular}
+% \begin{tabular}{cc}
+% $x$ & $\bar{x}$ \\
+% \colrule
+% 0 & 1 \\
+% 1 & 0 \\
+% \end{tabular}
+% \end{ruledtabular}
+% \end{center}
+% \caption{This is a table. Captions for tables go above the table.}
+% \label{tab:bar}
+% \end{table}
+
+
     
     
     
 \section{Discussion}
-The discussion is where you interpret the meaning of your results and whether they support your hypotheses or refute alternative hypotheses. You should refer to tables, figures, etc by number and use them in supporting your arguments here. To refer to a figure do like this: \cref{fig:foo} shows the third Zonklar moment as a function of $t$. To refer to a table like \cref{tab:bar}, do like this. 
-
+Hi
     
     
     
@@ -187,6 +219,7 @@ Keep it short or the editors will shorten it for you. JL wrote and PM wrote the 
 
 
 
+\bibliographystyle{plain}
 \bibliography{example.bib}
 %References
 %[1] P.A. Tipler and G. Mosca. Physics for Scientists and Engineers, 5th ed. (W H Freeman and Company, New York, 2004).
@@ -196,6 +229,7 @@ Keep it short or the editors will shorten it for you. JL wrote and PM wrote the 
 %Galilei, G. Dialogues Concerning Two New Sciences (1638).
 %
 %Chazot, Christophe. FizziQ. 5.0.4, Trapèze. Digital, 2025, Apple App Store.
+
 
 
 \end{document}
